@@ -1,5 +1,5 @@
 // ==== IMPORTS =======
-//import {Cocktail} from "../classes/Element.js";
+import {Cocktail} from "../classes/Cocktail.js";
 
 // ===== PARÁMETROS =======
 const URL_API = "https://www.thecocktaildb.com/api/json/v1/1/";
