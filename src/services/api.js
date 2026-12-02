@@ -35,7 +35,7 @@ export async function getCocktailsByName(name) {
             }
             return res.json();
         }).then(rtJson =>{
-            return rtJson.drinks.map(e=>new Cocktail(e));
+            return (rtJson.drinks || []).map(e=>new Cocktail(e));
         });
 }
 /**
@@ -51,6 +51,6 @@ export async function getCocktailsByFirstLetter(letter) {
             }
             return res.json();
         }).then(rtJson =>{
-            return rtJson.drinks.map(e=>new Cocktail(e));
+            return (rtJson.drinks || []).map(e=>new Cocktail(e));
         });
 }
