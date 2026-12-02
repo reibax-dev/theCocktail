@@ -8,34 +8,33 @@ export class Cocktail {
         this.instructions = data.strInstructionsES;
         this.image = data.strDrinkThumb;
         this.ingredients = this.getIngredients(data);
-        this.measurements = this.getMeasurements(data);
-
-        this.getIngredients = function (data) {
-            let ingredients = [];
-            for (let i = 1; i <= 15; i++) {
-                let ingredient = data[`strIngredient${i}`];
-                if (ingredient) {
-                    ingredients.push(ingredient);
-                }
-                else{
-                    break;
-                }
+        this.measurements = this.getMeasurements(data)
+    }
+    getIngredients = function (data) {
+        let ingredients = [];
+        for (let i = 1; i <= 15; i++) {
+            let ingredient = data[`strIngredient${i}`];
+            if (ingredient) {
+                ingredients.push(ingredient);
             }
-            return ingredients;
-        }
-
-        this.getMeasurements = function (data) {
-            let measurements = [];
-            for (let i = 1; i <= 15; i++) {
-                let measurement = data[`strMeasure${i}`];
-                if (measurement) {
-                    measurements.push(measurement);
-                }
-                else{
-                    break;
-                }
+            else {
+                break;
             }
-            return measurements;
         }
+        return ingredients;
+    }
+
+    getMeasurements = function (data) {
+        let measurements = [];
+        for (let i = 1; i <= 15; i++) {
+            let measurement = data[`strMeasure${i}`];
+            if (measurement) {
+                measurements.push(measurement);
+            }
+            else {
+                break;
+            }
+        }
+        return measurements;
     }
 }
