@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getCocktailsByFirstLetter } from './services/api.js'
-import { getCocktailsByName } from './services/api.js'
 import './App.css'
+import CocktailCard from './components/CocktailCard.jsx'
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('')
 
@@ -29,21 +29,10 @@ function App() {
   if (error) return <p>Error: {error}</p>
 
   return (
-    <section className="cocktail">
-      {cocktails.map((cocktail) => (
-        <article key={cocktail.id} className="cocktail_card">
-          <img src={cocktail.image} alt={cocktail.name} />
-          <h2>{cocktail.name}</h2>
-          {/* <p>{cocktail.category} - {cocktail.alcoholic}</p> */}
-          <h3>Vaso Recomendado</h3>
-          <p>{cocktail.glass}</p>
-          <h3>Ingredientes</h3>
-          <p>{cocktail.ingredients}</p>
-          <h3>Medidas</h3>
-          <p>{cocktail.measurements}</p>
-          <h3>Instrucciones</h3>
-          <p>{cocktail.instructions}</p>
-        </article>
+    <section className = "cocktail">
+      {cocktails.map ( cocktail => (
+        <CocktailCard key = {cocktail.id} cocktail = {cocktail} />
+
       ))}
     </section>
   )
