@@ -25,7 +25,7 @@ export async function getCocktailById(idCocktail) {
 /**
  * Devuelve todos los cócteles que tenga el string name en su nombre
  * @param {string} name 
- * @returns {}
+ * @returns {Promise<Cocktail[]>}
  */
 export async function getCocktailsByName(name) {
     return await fetch(URL_API + "search.php?s=" + name)
