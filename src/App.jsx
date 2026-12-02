@@ -35,6 +35,9 @@ function App() {
           <h2>{cocktail.name}</h2>
           <p>{cocktail.category} - {cocktail.alcoholic}</p>
           <p>{cocktail.glass}</p>
+          <p>{cocktail.ingredients}</p>
+          <p>{cocktail.measurements}</p>
+          <p>{cocktail.instructions}</p>
         </article>
       ))}
     </section>
