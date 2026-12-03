@@ -1,23 +1,40 @@
+export default function CocktailCard({ cocktail, isFavorite, onToggleFavorite }) {
+  const favoriteAction = isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'
 
-function CocktailCard ({ cocktail, isFavorite, onToggleFavorite }) {
-    return (
-        <article className="cocktail_card">
-            <img src={cocktail.image} alt={cocktail.name} />
-            <h2>{cocktail.name}</h2>
-            {/* <p>{cocktail.category} - {cocktail.alcoholic}</p> */}
-            <h3>Vaso Recomendado</h3>
-            <p>{cocktail.glass}</p>
-            <h3>Ingredientes</h3>
-            <p>{cocktail.ingredients.join(', ')}</p>
-            <h3>Medidas</h3>
-            <p>{cocktail.measurements.join(', ')}</p>
-            <h3>Instrucciones</h3>
-            <p>{cocktail.instructions}</p>
-            <button className="cocktail__like" onClick={() => onToggleFavorite(cocktail.id)}>
-                {isFavorite ? 'Unlike' : <span>❤️</span>}
-            </button>
-        </article>
-    )
-};
+  return (
+    <article className="cocktail_card">
+      {cocktail.image && <img src={cocktail.image} alt="" loading="lazy" />}
 
-export default CocktailCard;  
+      <div className="cocktail_card__body">
+        <h2>{cocktail.name}</h2>
+
+        {cocktail.glass && <p><strong>Vaso:</strong> {cocktail.glass}</p>}
+
+        <h3>Ingredientes</h3>
+        {cocktail.ingredientDetails.length > 0 ? (
+          <ul>
+            {cocktail.ingredientDetails.map(({ name, measure }, index) => (
+              <li key={`${name}-${index}`}>
+                {name}{measure && ` — ${measure}`}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Ingredientes no disponibles.</p>
+        )}
+
+        <h3>Preparación</h3>
+        <p>{cocktail.instructions || 'Instrucciones no disponibles.'}</p>
+
+        <button
+          className="cocktail__like"
+          type="button"
+          aria-label={`${favoriteAction}: ${cocktail.name}`}
+          onClick={() => onToggleFavorite(cocktail.id)}
+        >
+          {favoriteAction}
+        </button>
+      </div>
+    </article>
+  )
+}
