@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
-function SearchBar({ onSearch }) {
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXZ0123456789".split("");
+
+function SearchBar({ onSearch, onChange }) {
   const [query, setQuery] = useState('')
 
   const handleSubmit = (e) => {
@@ -8,16 +10,28 @@ function SearchBar({ onSearch }) {
     onSearch(query.trim())
   }
 
+  function handleClick(letter){
+    onChange(letter);
+  }
+
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type = "text"
-        value = {query}
-        onChange = {(e) => setQuery(e.target.value)}
-        placeholder = "Buscar cóctel por nombre..."
-      />
-      <button type = "submit">Buscar</button>
-    </form>
+    <>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar cóctel por nombre..."
+        />
+        <button type="submit">Buscar</button>
+      </form>
+      <ul>
+        { alphabet.map((letter)=>(
+          <li key={letter} onClick={()=>handleClick(letter)}>{letter}</li>
+        ))}
+      </ul>
+    </>
+
   )
 }
 
