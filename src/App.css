@@ -1,9 +1,38 @@
 
-
 html {
     box-sizing: border-box;
     font-size: 62.5%;      /** Cambiamos la proporcion 1rem = 10px   */
 }
 *, *:before, *:after {
     box-sizing: inherit;
-};
+}
+
+.cocktail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.cocktail_card {
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cocktail_card h2,
+.cocktail_card h3,
+.cocktail_card p {
+    color: black;
+    margin: 1rem;
+}
+
+.cocktail_card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
