@@ -38,6 +38,16 @@ function App() {
       .finally(() => setLoading(false))
   }
 
+  const handleChange = (letter) => {
+    if (!letter) return
+    setLoading(true)
+    setError(null)
+    getCocktailsByFirstLetter(letter)
+      .then(setCocktails)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }
+
   const toggleFavorite = (id) => {
     setFavorites((current) =>
       current.includes(id) ? current.filter((favoriteId) => favoriteId !== id) : [...current, id],
@@ -46,7 +56,7 @@ function App() {
 
   return (
     <>
-      <SearchBar onSearch={handleSearch} />
+      <SearchBar onSearch={handleSearch} onChange={handleChange} />
       {loading && <p>Cargando...</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && (
