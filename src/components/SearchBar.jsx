@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXZ0123456789".split("");
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
 
 function SearchBar({ onSearch, onChange }) {
   const [query, setQuery] = useState('')
