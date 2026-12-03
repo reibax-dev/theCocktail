@@ -1,40 +1,23 @@
 export class Cocktail {
-    constructor(data) {
-        this.id = data.idDrink;
-        this.name = data.strDrink;
-        this.category = data.strCategory;
-        this.alcoholic = data.strAlcoholic;
-        this.glass = data.strGlass;
-        this.instructions = data.strInstructionsES;
-        this.image = data.strDrinkThumb;
-        this.ingredients = this.getIngredients(data);
-        this.measurements = this.getMeasurements(data)
-    }
-    getIngredients = function (data) {
-        let ingredients = [];
-        for (let i = 1; i <= 15; i++) {
-            let ingredient = data[`strIngredient${i}`];
-            if (ingredient) {
-                ingredients.push(ingredient);
-            }
-            else {
-                break;
-            }
-        }
-        return ingredients;
+  constructor(data) {
+    this.id = data.idDrink
+    this.name = data.strDrink
+    this.category = data.strCategory
+    this.alcoholic = data.strAlcoholic
+    this.glass = data.strGlass
+    this.image = data.strDrinkThumb
+    this.instructions = data.strInstructionsES?.trim() || data.strInstructions?.trim() || ''
+    this.ingredientDetails = []
+
+    for (let i = 1; i <= 15; i++) {
+      const name = data[`strIngredient${i}`]?.trim()
+      if (!name) continue
+
+      const measure = data[`strMeasure${i}`]?.trim() || ''
+      this.ingredientDetails.push({ name, measure })
     }
 
-    getMeasurements = function (data) {
-        let measurements = [];
-        for (let i = 1; i <= 15; i++) {
-            let measurement = data[`strMeasure${i}`];
-            if (measurement) {
-                measurements.push(measurement);
-            }
-            else {
-                break;
-            }
-        }
-        return measurements;
-    }
+    this.ingredients = this.ingredientDetails.map(({ name }) => name)
+    this.measurements = this.ingredientDetails.map(({ measure }) => measure)
+  }
 }
