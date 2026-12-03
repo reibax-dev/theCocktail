@@ -1,24 +1,24 @@
-function SearchBar({onPageChange}) {
-    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+import { useState } from 'react'
 
-    return (
-        <nav>
-            <div>
-                <input type="text" placeholder="Buscar cóctel..." />
-                <button>Buscar</button>
-            </div>
-            <div>
-                <ul>
-                    {
-                        alphabet.map((letter) => (
-                            <li key={letter} onClick={onPageChange(letter)}>{letter}</li>
-                        ))
-                    }
-                </ul>
-            </div>
-        </nav>
+function SearchBar({ onSearch }) {
+  const [query, setQuery] = useState('')
 
-    );
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    onSearch(query.trim())
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        type = "text"
+        value = {query}
+        onChange = {(e) => setQuery(e.target.value)}
+        placeholder = "Buscar cóctel por nombre..."
+      />
+      <button type = "submit">Buscar</button>
+    </form>
+  )
 }
 
-export default SearchBar;
+export default SearchBar
