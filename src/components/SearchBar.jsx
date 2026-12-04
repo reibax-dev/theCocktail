@@ -1,38 +1,26 @@
-import { useState } from 'react'
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('')
 
-const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
-
-function SearchBar({ onSearch, onChange }) {
-  const [query, setQuery] = useState('')
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    onSearch(query.trim())
-  }
-
-  function handleClick(letter){
-    onChange(letter);
-  }
-
+export default function SearchBar({ query, onQueryChange, onLetterChange }) {
   return (
     <>
-      <form onSubmit={handleSubmit}>
+      <label>
+        Buscar por nombre{' '}
         <input
-          type="text"
+          type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar cóctel por nombre..."
+          onChange={(event) => onQueryChange(event.target.value)}
         />
-        <button type="submit">Buscar</button>
-      </form>
-      <ul class="alphabetic_list">
-        { alphabet.map((letter)=>(
-          <li key={letter} onClick={()=>handleClick(letter)}>{letter}</li>
+      </label>
+
+      <ul className="alphabetic_list" aria-label="Buscar por primera letra">
+        {alphabet.map((letter) => (
+          <li key={letter}>
+            <button type="button" onClick={() => onLetterChange(letter)}>
+              {letter}
+            </button>
+          </li>
         ))}
       </ul>
     </>
-
   )
 }
-
-export default SearchBar
