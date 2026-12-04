@@ -48,6 +48,8 @@ const ingredientsES = {
   "blended whiskey": "Whisky de mezcla",
   "blood orange": "Naranja sanguina",
   "blue curacao": "Curaçao azul",
+  "blueberries": "Arándanos",
+  "blueberry": "Arándano",
   "blueberry schnapps": "Licor de arándanos (schnapps)",
   "bourbon": "Whisky bourbon",
   "brandy": "Brandy",
@@ -271,6 +273,7 @@ const ingredientsES = {
   "sprite": "Sprite",
   "st. germain": "Licor de flor de saúco St-Germain",
   "strawberries": "Fresas",
+  "strawberry": "Fresa",
   "strawberry liqueur": "Licor de fresa",
   "strawberry schnapps": "Licor de fresa (schnapps)",
   "sugar": "Azúcar",
@@ -364,4 +367,10 @@ export function translateIngredient(name) {
 
 export function isKnownLiquid(name) {
   return liquidIngredients.has(normalizeIngredient(name))
+}
+
+const fruitMeasuredByWeight = new Set(['blueberry', 'blueberries', 'strawberry', 'strawberries'])
+
+export function isFruitMeasuredByWeight(name) {
+  return fruitMeasuredByWeight.has(normalizeIngredient(name))
 }

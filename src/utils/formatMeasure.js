@@ -1,11 +1,12 @@
-import { isKnownLiquid } from './ingredientLabels.js'
+import { isFruitMeasuredByWeight, isKnownLiquid } from './ingredientLabels.js'
 
 const mlPerFluidOunce = 29.57353
+const gramsPerOunce = 28.34952
 const formatNumber = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 })
 
 const amount = String.raw`(?:\d+\s+\d+/\d+|\d+/\d+|\d*\s*[¼½¾⅓⅔⅛]|\d+(?:[.,]\d+)?|[.,]\d+)`
 const measurePattern = new RegExp(
-  String.raw`^(${amount})(?:\s*[-–]\s*(${amount}))?\s*(fl\.?\s*oz\.?|(?:us\s+)?fluid ounces?|oz\.?|ounces?|ml|cl|l|dash(?:es)?|drops?|splashes|splash|pinch(?:es)?|tsp|teaspoons?|tbsp|tblsp|tablespoons?|shots?|parts?|cups?|bottles?|slices?|wedges?|cubes?|whole)$`,
+  String.raw`^(${amount})(?:\s*[-–]\s*(${amount}))?\s*(fl\.?\s*oz\.?|(?:us\s+)?fluid ounces?|oz\.?|ounces?|ml|cl|l|dash(?:es)?|drops?|splashes|splash|pinch(?:es)?|tsp|teaspoons?|tbsp|tblsp|tablespoons?|spoons?|handfuls?|shots?|parts?|cups?|bottles?|slices?|wedges?|cubes?|whole)$`,
   'i',
 )
 
@@ -17,6 +18,8 @@ const unitLabels = [
   [/^pinch(?:es)?$/, 'pizca', 'pizcas'],
   [/^(tsp|teaspoons?)$/, 'cucharadita', 'cucharaditas'],
   [/^(tbsp|tblsp|tablespoons?)$/, 'cucharada', 'cucharadas'],
+  [/^spoons?$/, 'cuchara', 'cucharas'],
+  [/^handfuls?$/, 'puñado', 'puñados'],
   [/^shots?$/, 'chupito', 'chupitos'],
   [/^parts?$/, 'parte', 'partes'],
   [/^cups?$/, 'taza', 'tazas'],
@@ -28,6 +31,7 @@ const unitLabels = [
 ]
 
 const measureLabels = {
+  coarse: 'De grano grueso',
   cubes: 'En cubitos',
   dash: 'Un toque',
   'fill with': 'Para completar',
@@ -36,6 +40,7 @@ const measureLabels = {
   'to taste': 'Al gusto',
   'twist of': 'Una tira de piel',
   '1 twist of': 'Una tira de piel',
+  whole: 'Sin trocear',
 }
 
 function parseAmount(text) {
@@ -58,8 +63,8 @@ export function formatMeasure(measure, ingredient) {
   if (Object.hasOwn(measureLabels, key)) return measureLabels[key]
   if (/^juice of \d/.test(key)) return `Zumo de ${original.slice(9)}`
 
-  const bacardi = original.match(/\s+Bacard[ií]$/i)
-  const quantity = bacardi ? original.slice(0, bacardi.index) : original
+  const qualifier = original.match(/\s+(Bacard[ií]|fresh)$/i)
+  const quantity = qualifier ? original.slice(0, qualifier.index) : original
   const match = quantity.match(measurePattern)
   if (!match) return original
 
@@ -69,20 +74,31 @@ export function formatMeasure(measure, ingredient) {
   const last = to ? parseAmount(to) : first
   if (!Number.isFinite(first) || !Number.isFinite(last)) return original
 
+  const fresh = qualifier?.[1].toLowerCase() === 'fresh'
+  const bacardi = qualifier && !fresh
+  let note = ''
+  if (fresh) note = /\bjuice\b/i.test(ingredient) ? ' (recién exprimido)' : ' (fresco)'
+  if (bacardi) note = ' (Bacardí)'
+
   let factor
+  let outputUnit = 'mL'
   if (unit === 'ml') factor = 1
   if (unit === 'cl') factor = 10
   if (unit === 'l') factor = 1000
   if (unit.startsWith('fl') || unit.includes('fluid')) factor = mlPerFluidOunce
-  if (/^(oz\.?|ounces?)$/.test(unit) && isKnownLiquid(ingredient)) {
-    factor = mlPerFluidOunce
+  if (/^(oz\.?|ounces?)$/.test(unit)) {
+    if (isKnownLiquid(ingredient)) {
+      factor = mlPerFluidOunce
+    } else if (!bacardi && isFruitMeasuredByWeight(ingredient)) {
+      factor = gramsPerOunce
+      outputUnit = 'g'
+    }
   }
 
   if (factor) {
     const start = formatNumber.format(first * factor)
     const end = to ? `–${formatNumber.format(last * factor)}` : ''
-    const brand = bacardi ? ' (Bacardí)' : ''
-    return `${start}${end} mL${brand}`
+    return `${start}${end} ${outputUnit}${note}`
   }
 
   if (bacardi) return original
@@ -91,5 +107,5 @@ export function formatMeasure(measure, ingredient) {
   if (!label) return original
 
   const count = to ? `${from}–${to}` : from
-  return `${count.replaceAll('.', ',')} ${first <= 1 && !to ? label[1] : label[2]}`
+  return `${count.replaceAll('.', ',')} ${first <= 1 && !to ? label[1] : label[2]}${note}`
 }

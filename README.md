@@ -15,9 +15,9 @@ Abre [http://localhost:5174](http://localhost:5174) o la dirección que indique 
 
 ## Cómo usar la aplicación
 
-1. En **Catálogo**, busca un cóctel por nombre o elige su letra inicial.
+1. En **Catálogo**, escribe un nombre para ver los resultados mientras tecleas o elige una letra inicial.
 2. Usa el filtro **Todos / Con alcohol / Sin alcohol** para filtrar los resultados.
-3. En cada tarjeta puedes consultar el vaso recomendado, los ingredientes con sus cantidades y las instrucciones. La preparación se muestra en español cuando la API dispone de esa traducción.
+3. En cada tarjeta puedes consultar el vaso recomendado, los ingredientes y la preparación. Los ingredientes y las instrucciones se muestran en español cuando hay traducción. Las cantidades reconocidas se muestran en mililitros si son de volumen o en gramos si son de peso.
 4. Pulsa **Añadir a favoritos** en una tarjeta. Abre la pestaña **Favoritos** para consultar los cócteles guardados o quitarlos. Los favoritos se conservan al recargar la página en el mismo navegador.
 
 La cuadrícula de tarjetas se adapta a pantallas de móvil y ordenador.
