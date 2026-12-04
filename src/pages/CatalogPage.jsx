@@ -5,7 +5,6 @@ import SearchBar from '../components/SearchBar.jsx'
 import { getCocktailsByFirstLetter, getCocktailsByName } from '../services/api.js'
 
 export default function CatalogPage({ favorites, onToggleFavorite }) {
-    const [query, setQuery] = useState('')
     const [search, setSearch] = useState({ letter: 'a', name: '' })
     const [alcohol, setAlcohol] = useState('')
     const [cocktails, setCocktails] = useState([])
@@ -93,4 +92,4 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
             )}
         </section>
     )
-} 
+}
