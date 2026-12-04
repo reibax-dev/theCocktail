@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-//import AlphabeticPage from '../components/AlphabeticPage.jsx'
 import CocktailGrid from '../components/CocktailGrid.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import { getCocktailsByFirstLetter, getCocktailsByName } from '../services/api.js'
 
 export default function CatalogPage({ favorites, onToggleFavorite }) {
-    const [search, setSearch] = useState({ letter: 'a', name: '' })
+    const [search, setSearch] = useState({ letter: 'a', query: '' })
     const [alcohol, setAlcohol] = useState('')
     const [cocktails, setCocktails] = useState([])
     const [loading, setLoading] = useState(true)
@@ -13,12 +12,14 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
 
     useEffect(() => {
         const controller = new AbortController()
+        const text = search.query.trim()
 
         async function loadCocktails() {
             try {
-                const results = search.name
-                    ? await getCocktailsByName(search.name, controller.signal)
-                    : await getCocktailsByFirstLetter(search.letter, controller.signal)
+                const letter = text ? text.toLowerCase() : search.letter
+                const results = text.length > 1
+                    ? await getCocktailsByName(text, controller.signal)
+                    : await getCocktailsByFirstLetter(letter, controller.signal)
 
                 if (!controller.signal.aborted) setCocktails(results)
             } catch (error) {
@@ -28,19 +29,20 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
             }
         }
 
-        loadCocktails()
-        return () => controller.abort()
+        const timer = setTimeout(loadCocktails, text ? 250 : 0)
+
+        return () => {
+            clearTimeout(timer)
+            controller.abort()
+        }
     }, [search])
-    function changeSearch(letter, name) {
+
+    function changeSearch(letter, query) {
         setLoading(true)
         setError(null)
-        setSearch({ letter, name })
+        setSearch({ letter, query })
     }
 
-    /* function showLetter(letter) {
-        setQuery('')
-        changeSearch(letter, '')
-    } */
     function showLetter(letter) {
         changeSearch(letter.toLowerCase(), '')
     }
@@ -54,17 +56,11 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
         <section>
             <h2>Catálogo</h2>
 
-            {/* <SearchBar
-                query={query}
-                onQueryChange={setQuery}
-                onSearch={(name) => changeSearch(search.letter, name)}
-            /> */}
             <SearchBar
-                onSearch={(name) => changeSearch(search.letter, name)}
-                onChange={showLetter}
+                query={search.query}
+                onQueryChange={(query) => changeSearch(search.letter, query)}
+                onLetterChange={showLetter}
             />
-
-            {/* <AlphabeticPage letter={search.letter} onLetterChange={showLetter} /> */}
 
             <label>
                 Alcohol
@@ -75,11 +71,7 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
                 </select>
             </label>
 
-            {search.name && (
-                <button type="button" onClick={() => showLetter(search.letter)}>
-                    Volver a la letra {search.letter.toUpperCase()}
-                </button>
-            )}
+
 
             {loading && <p role="status">Cargando cócteles...</p>}
             {error && <p role="alert">No se pudieron cargar los cócteles: {error}</p>}

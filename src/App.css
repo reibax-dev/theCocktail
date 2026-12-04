@@ -80,18 +80,27 @@
   font-weight: 600;
 }
 
-.alphabetic_list{
-  list-style-type: none;
+.alphabetic_list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  list-style: none;
 }
-.alphabetic_list > li{
-  display: inline-block;
-  margin: 0 0.5rem;
-}
-.alphabetic_list > li:hover{
-  color: blue;
+
+.alphabetic_list button {
+  min-width: 2rem;
+  padding: 0.25rem;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
   cursor: pointer;
-  font-weight: bold;
 }
-.alphabetic_list > li:active{
-  color:red;
+
+.alphabetic_list button:hover,
+.alphabetic_list button:focus-visible {
+  border-color: var(--accent);
 }
