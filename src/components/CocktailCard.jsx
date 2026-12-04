@@ -1,3 +1,6 @@
+import { translateIngredient } from '../utils/ingredientLabels.js'
+import { formatMeasure } from '../utils/formatMeasure.js'
+
 export default function CocktailCard({ cocktail, isFavorite, onToggleFavorite }) {
   const favoriteAction = isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'
 
@@ -13,11 +16,15 @@ export default function CocktailCard({ cocktail, isFavorite, onToggleFavorite })
         <h3>Ingredientes</h3>
         {cocktail.ingredientDetails.length > 0 ? (
           <ul>
-            {cocktail.ingredientDetails.map(({ name, measure }, index) => (
-              <li key={`${name}-${index}`}>
-                {name}{measure && ` — ${measure}`}
-              </li>
-            ))}
+            {cocktail.ingredientDetails.map(({ name, measure }, index) => {
+              const amount = formatMeasure(measure, name)
+
+              return (
+                <li key={`${name}-${index}`}>
+                  {translateIngredient(name)}{amount && ` — ${amount}`}
+                </li>
+              )
+            })}
           </ul>
         ) : (
           <p>Ingredientes no disponibles.</p>
