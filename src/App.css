@@ -79,3 +79,19 @@
   border-color: var(--accent);
   font-weight: 600;
 }
+
+.alphabetic_list{
+  list-style-type: none;
+}
+.alphabetic_list > li{
+  display: inline-block;
+  margin: 0 0.5rem;
+}
+.alphabetic_list > li:hover{
+  color: blue;
+  cursor: pointer;
+  font-weight: bold;
+}
+.alphabetic_list > li:active{
+  color:red;
+}

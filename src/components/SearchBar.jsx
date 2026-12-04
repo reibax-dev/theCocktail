@@ -25,7 +25,7 @@ function SearchBar({ onSearch, onChange }) {
         />
         <button type="submit">Buscar</button>
       </form>
-      <ul>
+      <ul class="alphabetic_list">
         { alphabet.map((letter)=>(
           <li key={letter} onClick={()=>handleClick(letter)}>{letter}</li>
         ))}
