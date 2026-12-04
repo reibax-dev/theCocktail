@@ -1,13 +1,6 @@
 # TheCocktail
 
-TheCocktail es un proyecto grupal de React para buscar cócteles y consultar sus recetas. Los datos y las imágenes proceden de [TheCocktailDB](https://www.thecocktaildb.com/api.php).
-
-## Qué puedes hacer
-
-- Buscar cócteles por nombre o por la primera letra.
-- Consultar el vaso recomendado, los ingredientes con sus cantidades y las instrucciones de preparación.
-- Añadir y quitar favoritos desde las tarjetas. Los favoritos se conservan al recargar la página en el mismo navegador.
-- Consultar el catálogo desde móvil u ordenador. La cuadrícula se adapta al ancho de la pantalla.
+TheCocktail es un proyecto grupal de React para buscar cócteles, consultar sus recetas y guardar favoritos. Las recetas y las imágenes proceden de [TheCocktailDB](https://www.thecocktaildb.com/api.php).
 
 ## Cómo arrancar el proyecto
 
@@ -18,14 +11,23 @@ npm ci
 npm run dev
 ```
 
-Abre [http://localhost:5174](http://localhost:5174) o la dirección que indique Vite en la terminal. La aplicación necesita conexión a internet para cargar las recetas.
+Abre [http://localhost:5174](http://localhost:5174) o la dirección que indique Vite en la terminal. Necesitas conexión a internet para cargar las recetas.
+
+## Cómo usar la aplicación
+
+1. En **Catálogo**, busca un cóctel por nombre o elige su letra inicial.
+2. Usa el filtro **Todos / Con alcohol / Sin alcohol** para filtrar los resultados.
+3. En cada tarjeta puedes consultar el vaso recomendado, los ingredientes con sus cantidades y las instrucciones. La preparación se muestra en español cuando la API dispone de esa traducción.
+4. Pulsa **Añadir a favoritos** en una tarjeta. Abre la pestaña **Favoritos** para consultar los cócteles guardados o quitarlos. Los favoritos se conservan al recargar la página en el mismo navegador.
+
+La cuadrícula de tarjetas se adapta a pantallas de móvil y ordenador.
 
 ## Cómo está hecho
 
-- **API.** `src/services/api.js` consulta TheCocktailDB. `src/classes/Cocktail.js` adapta las respuestas para mostrar las recetas en las tarjetas.
-- **Hooks.** `useState` gestiona el texto del buscador, los resultados y los estados de carga y error. `useEffect` carga los cócteles al iniciar la aplicación.
+- **API.** `src/services/api.js` consulta TheCocktailDB. `src/classes/Cocktail.js` adapta las respuestas para mostrar las recetas.
+- **Hooks.** `useState` gestiona la pestaña activa, la búsqueda, los filtros y los estados de carga y error. `useEffect` carga los cócteles cuando se abre el catálogo o cambia la búsqueda.
 - **Persistencia.** El hook `useLocalStorage` lee y guarda los identificadores de los favoritos en el navegador.
-- **Componentes.** `App` reúne la vista actual, `SearchBar` contiene la búsqueda, `CocktailGrid` organiza los resultados y `CocktailCard` muestra cada receta. `Navbar` está preparado para la navegación entre pantallas.
+- **Componentes.** `App` conecta las dos vistas mediante `Navbar`. `CatalogPage` usa `SearchBar` y `CocktailGrid` para mostrar los resultados. `CatalogPage` y `FavoritesPanel` reutilizan `CocktailCard` para presentar las recetas.
 
 ## Comandos
 
@@ -34,9 +36,3 @@ Abre [http://localhost:5174](http://localhost:5174) o la dirección que indique 
 | `npm run dev` | Arrancar el servidor de desarrollo. |
 | `npm run lint` | Revisar el código con ESLint. |
 | `npm run build` | Generar la compilación de producción en `dist/`. |
-
-## Pendiente
-
-- Separar la pantalla de Catálogo y conectar el menú.
-- Añadir la pantalla de Favoritos para ver todos los cócteles guardados en un solo sitio.
-- Incorporar el filtro por tipo de bebida: con alcohol o sin alcohol.
