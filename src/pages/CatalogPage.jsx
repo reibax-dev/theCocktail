@@ -63,7 +63,7 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
             />
 
             <label>
-                Alcohol
+                Alcohol{' '}
                 <select value={alcohol} onChange={(event) => setAlcohol(event.target.value)}>
                     <option value="">Todos</option>
                     <option value="alcoholic">Con alcohol</option>
