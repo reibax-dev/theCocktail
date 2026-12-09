@@ -8,6 +8,7 @@ const URL_API = "https://www.thecocktaildb.com/api/json/v1/1/";
 /**
  * Solicita un cóctel por su id
  * @param {number} idCocktail 
+ * @param {AbortSignal} signal
  * @returns {Promise<Cocktail>}
  */
 export async function getCocktailById(idCocktail) {
@@ -25,10 +26,11 @@ export async function getCocktailById(idCocktail) {
 /**
  * Devuelve todos los cócteles que tenga el string name en su nombre
  * @param {string} name 
+ * @param {AbortSignal} signal
  * @returns {Promise<Cocktail[]>}
  */
-export async function getCocktailsByName(name) {
-    return await fetch(URL_API + "search.php?s=" + name)
+export async function getCocktailsByName(name, signal) {
+    return await fetch(URL_API + "search.php?s=" + name, {signal:signal})
         .then(res => {
             if (!res.ok) {
                 throw new Error(`Error HTTP: ${res.status}`);
@@ -41,10 +43,11 @@ export async function getCocktailsByName(name) {
 /**
  * Devuelve todos los cócteles que empiezan con la letra letter
  * @param {string} letter 
+ * @param {AbortSignal} signal
  * @returns {Promise<Cocktail[]>}
  */
-export async function getCocktailsByFirstLetter(letter) {
-    return await fetch(URL_API + "search.php?f=" + letter)
+export async function getCocktailsByFirstLetter(letter, signal) {
+    return await fetch(URL_API + "search.php?f=" + letter, {signal:signal})
         .then(res => {
             if (!res.ok) {
                 throw new Error(`Error HTTP: ${res.status}`);

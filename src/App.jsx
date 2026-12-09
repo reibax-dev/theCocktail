@@ -1,63 +1,75 @@
 import { useEffect, useState } from 'react'
-import { getCocktailsByFirstLetter, getCocktailsByName } from './services/api.js'
-import './App.css'
-import SearchBar from './components/SearchBar.jsx'
-import CocktailGrid from './components/CocktailGrid.jsx'
+import Navbar from './components/Navbar.jsx'
+import FavoritesPanel from './components/FavoritesPanel.jsx'
+import CatalogPage from './pages/CatalogPage.jsx'
 import useLocalStorage from './hooks/useLocalStorage.js'
+import './App.css'
 
-const LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789'.split('')
+const textSizes = [90, 100, 110, 125, 150, 175, 200]
 
-function App() {
-  const [cocktails, setCocktails] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const [favorites, setFavorites] = useLocalStorage('favorites', [])
+function getFavoriteIds(storedFavorites) {
+  if (!Array.isArray(storedFavorites)) return []
+
+  const ids = storedFavorites.map((favorite) => favorite?.id ?? favorite)
+  const validIds = ids.filter((id) => typeof id === 'string' || typeof id === 'number')
+  return [...new Set(validIds.map(String))]
+}
+
+export default function App() {
+  const [page, setPage] = useState('catalog')
+  const [storedFavorites, setFavorites] = useLocalStorage('favorites', [])
+  const [storedTextSize, setTextSize] = useLocalStorage('textSize', 100)
+  const favorites = getFavoriteIds(storedFavorites)
+  const textSize = textSizes.includes(storedTextSize) ? storedTextSize : 100
+  const textSizeIndex = textSizes.indexOf(textSize)
 
   useEffect(() => {
-    Promise.all(LETTERS.map((letter) => getCocktailsByFirstLetter(letter).catch(() => [])))
-      .then((results) => {
-        const byId = new Map()
-        for (const list of results) {
-          for (const cocktail of list) {
-            byId.set(cocktail.id, cocktail)
-          }
-        }
-        setCocktails(Array.from(byId.values()))
-      })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [])
+    const root = document.documentElement
+    root.style.setProperty('--text-size', `${textSize}%`)
+    return () => root.style.removeProperty('--text-size')
+  }, [textSize])
 
-  const handleSearch = (name) => {
-    if (!name) return
-    setLoading(true)
-    setError(null)
-    getCocktailsByName(name)
-      .then(setCocktails)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }
+  function toggleFavorite(id) {
+    const favoriteId = String(id)
 
-  const toggleFavorite = (id) => {
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((favoriteId) => favoriteId !== id) : [...current, id],
-    )
+    setFavorites((stored) => {
+      const current = getFavoriteIds(stored)
+      return current.includes(favoriteId)
+        ? current.filter((value) => value !== favoriteId)
+        : [...current, favoriteId]
+    })
   }
 
   return (
     <>
-      <SearchBar onSearch={handleSearch} />
-      {loading && <p>Cargando...</p>}
-      {error && <p>Error: {error}</p>}
-      {!loading && !error && (
-        <CocktailGrid
-          cocktails={cocktails}
-          favorites={favorites}
-          onToggleFavorite={toggleFavorite}
-        />
-      )}
+      <Navbar
+        page={page}
+        onPageChange={setPage}
+        textSize={textSize}
+        onDecreaseText={textSizeIndex > 0
+          ? () => setTextSize(textSizes[textSizeIndex - 1])
+          : undefined}
+        onIncreaseText={textSizeIndex < textSizes.length - 1
+          ? () => setTextSize(textSizes[textSizeIndex + 1])
+          : undefined}
+      />
+
+      <main className="site-main">
+        <div hidden={page !== 'catalog'}>
+          <CatalogPage favorites={favorites} onToggleFavorite={toggleFavorite} />
+        </div>
+
+        {page === 'favorites' && (
+          <section aria-labelledby="favorites-title">
+            <h1 className="page-title" id="favorites-title">Favoritos</h1>
+            <FavoritesPanel favorites={favorites} onToggleFavorite={toggleFavorite} />
+          </section>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        Fotos: <a href="https://www.thecocktaildb.com/">TheCocktailDB</a>
+      </footer>
     </>
   )
 }
-
-export default App

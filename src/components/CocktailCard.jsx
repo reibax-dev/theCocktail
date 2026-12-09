@@ -1,39 +1,56 @@
+import { translateIngredient } from '../utils/ingredientLabels.js'
+import { formatInstructionMeasures, formatMeasure } from '../utils/formatMeasure.js'
+
+const alcoholLabels = {
+  alcoholic: 'Con alcohol',
+  'non alcoholic': 'Sin alcohol',
+  'optional alcohol': 'Alcohol opcional',
+}
+
 export default function CocktailCard({ cocktail, isFavorite, onToggleFavorite }) {
-  const favoriteAction = isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'
+  const alcoholLabel = alcoholLabels[cocktail.alcoholic?.toLowerCase().replaceAll('_', ' ')]
 
   return (
     <article className="cocktail_card">
-      {cocktail.image && <img src={cocktail.image} alt="" loading="lazy" />}
+      <div className="cocktail_card__media">
+        {cocktail.image && <img src={cocktail.image} alt="" loading="lazy" />}
+        <button
+          className="cocktail__like"
+          type="button"
+          aria-label={`Favorito: ${cocktail.name}`}
+          aria-pressed={isFavorite}
+          onClick={() => onToggleFavorite(cocktail.id)}
+        >
+          <span aria-hidden="true">{isFavorite ? '♥' : '♡'}</span>
+        </button>
+      </div>
 
       <div className="cocktail_card__body">
         <h2>{cocktail.name}</h2>
+        {alcoholLabel && <p className="cocktail_card__kind">{alcoholLabel}</p>}
 
-        {cocktail.glass && <p><strong>Vaso:</strong> {cocktail.glass}</p>}
-
-        <h3>Ingredientes</h3>
         {cocktail.ingredientDetails.length > 0 ? (
-          <ul>
-            {cocktail.ingredientDetails.map(({ name, measure }, index) => (
-              <li key={`${name}-${index}`}>
-                {name}{measure && ` — ${measure}`}
-              </li>
-            ))}
+          <ul className="cocktail_card__ingredients" role="list" aria-label="Ingredientes">
+            {cocktail.ingredientDetails.map(({ name, measure }, index) => {
+              const amount = formatMeasure(measure, name)
+
+              return (
+                <li key={`${name}-${index}`}>
+                  <span>{translateIngredient(name)}</span>
+                  {amount && <span className="cocktail_card__amount">{amount}</span>}
+                </li>
+              )
+            })}
           </ul>
         ) : (
           <p>Ingredientes no disponibles.</p>
         )}
 
-        <h3>Preparación</h3>
-        <p>{cocktail.instructions || 'Instrucciones no disponibles.'}</p>
-
-        <button
-          className="cocktail__like"
-          type="button"
-          aria-label={`${favoriteAction}: ${cocktail.name}`}
-          onClick={() => onToggleFavorite(cocktail.id)}
-        >
-          {favoriteAction}
-        </button>
+        <details className="cocktail_card__preparation">
+          <summary>Preparación</summary>
+          {cocktail.glass && <p><strong>Vaso:</strong> {cocktail.glass}</p>}
+          <p>{formatInstructionMeasures(cocktail.instructions) || 'Instrucciones no disponibles.'}</p>
+        </details>
       </div>
     </article>
   )

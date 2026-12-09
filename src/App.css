@@ -1,81 +1,442 @@
-.cocktail-grid {
+.site-header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__inner,
+.site-main,
+.site-footer {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.site-header__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1rem;
+  justify-items: center;
+  gap: 0.75rem;
+  padding-block: 0.875rem;
 }
 
-@media (min-width: 640px) {
-  .cocktail-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+  gap: 0.25rem 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 clamp(1.9rem, 5vw, 3rem)/1.05 var(--heading);
+  letter-spacing: -0.035em;
+  text-align: center;
 }
 
-@media (min-width: 960px) {
-  .cocktail-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.site-brand img {
+  flex: none;
+  width: clamp(42px, 5vw, 56px);
+  height: auto;
+}
+
+.site-brand span {
+  overflow-wrap: anywhere;
+}
+
+.site-header__actions,
+.app-nav,
+.text-size-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-header__actions {
+  width: 100%;
+  gap: 0.25rem 0.75rem;
+}
+
+.text-size-controls {
+  flex-wrap: nowrap;
+  margin-inline-start: auto;
+}
+
+.app-nav button,
+.text-size-controls button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.app-nav button:hover {
+  border-color: var(--border);
+}
+
+.app-nav button[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.text-size-controls button {
+  min-width: 44px;
+  min-height: max(44px, 2.5rem);
+  padding-inline: 0.45rem;
+  border-color: var(--accent);
+}
+
+.text-size-controls button[aria-disabled="false"]:hover {
+  background: var(--surface);
+}
+
+.text-size-controls button[aria-disabled="true"] {
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+
+.site-main {
+  flex: 1;
+  container-type: inline-size;
+  padding-block: 1rem 2rem;
+}
+
+.site-footer {
+  padding-block: 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.page-title {
+  margin-block: 0.75rem 1.5rem;
+  font: 400 clamp(2.5rem, 7vw, 4.25rem)/1 var(--heading);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.catalog-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.34fr);
+  grid-template-areas:
+    "search alcohol"
+    "letters letters";
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.catalog-controls__search {
+  grid-area: search;
+}
+
+.catalog-controls__alcohol {
+  grid-area: alcohol;
+}
+
+.catalog-controls__field {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.catalog-controls__field :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.catalog-controls__field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search-input {
+  display: grid;
+  min-width: 0;
+}
+
+.search-input > * {
+  grid-area: 1 / 1;
+}
+
+.search-input input {
+  align-self: stretch;
+}
+
+.search-input__hint {
+  z-index: 1;
+  margin: 1px;
+  padding: 0.45rem 0.65rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.alphabetic_list {
+  grid-area: letters;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alphabetic_list button {
+  min-width: 1.5rem;
+  min-height: 1.75rem;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 0.32rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.alphabetic_list button:hover {
+  border-color: var(--accent);
+}
+
+.alphabetic_list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.results-count {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.results-note {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.results-note[role="alert"] {
+  color: #ffbfb4;
+}
+
+.text-button {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cocktail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1rem);
+}
+
+@container (min-width: 31rem) {
+  .cocktail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 47rem) {
+  .cocktail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 58rem) {
+  .cocktail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .cocktail_card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
-  text-align: left;
-  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 0.7rem;
+  background: var(--surface);
 }
 
-.cocktail_card img {
+.cocktail_card__media {
+  position: relative;
+  aspect-ratio: 1.17;
+  background: linear-gradient(135deg, #57303c, #332429);
+}
+
+.cocktail_card__media img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
+}
+
+.cocktail__like {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.cocktail__like:hover {
+  border-color: var(--accent);
+}
+
+.cocktail__like[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .cocktail_card__body {
   display: flex;
-  flex-direction: column;
   flex: 1;
-  gap: 0.75rem;
-  padding: 1rem;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.75rem;
 }
 
-.cocktail_card__body :is(h2, h3, ul) {
-  margin: 0;
+.cocktail_card__body h2 {
+  font: 400 clamp(1.35rem, 2.5vw, 1.75rem)/1.1 var(--heading);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
 }
 
-.cocktail_card__body ul {
-  padding-inline-start: 1.25rem;
+.cocktail_card__kind {
+  color: var(--muted);
+  font-size: 0.775rem;
 }
 
-.app-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 1rem;
+.cocktail_card__ingredients {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
 }
 
-.app-nav button,
-.cocktail__like {
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--text-h);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  cursor: pointer;
+.cocktail_card__ingredients li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) fit-content(45%);
+  align-items: start;
+  gap: 0 0.5rem;
+  overflow-wrap: anywhere;
 }
 
-.cocktail__like {
-  align-self: flex-start;
+.cocktail_card__ingredients li::before {
+  content: '';
+  width: 0.65em;
+  height: 0.65em;
+  margin-block-start: 0.425em;
+  background-color: #fff;
+  clip-path: polygon(50% 0%, 62% 35%, 100% 38%, 71% 62%, 81% 100%, 50% 78%, 19% 100%, 29% 62%, 0% 38%, 38% 35%);
+}
+
+.cocktail_card__ingredients li > :only-child {
+  grid-column: 2 / -1;
+}
+
+.cocktail_card__amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cocktail_card__preparation {
   margin-top: auto;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-.app-nav button[aria-current="page"] {
-  background: var(--accent-bg);
-  border-color: var(--accent);
-  font-weight: 600;
+.cocktail_card__preparation summary {
+  padding-block: 0.55rem 0.15rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cocktail_card__preparation p {
+  margin-top: 0.45rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  .site-header__inner {
+    padding-block: 0.625rem;
+  }
+
+  .app-nav button {
+    padding-inline: 0.55rem;
+  }
+}
+
+@container (max-width: 30rem) {
+  .catalog-controls {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+
+@container (max-width: 17rem) {
+  .catalog-controls {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "search" "alcohol" "letters";
+  }
+}
+
+@media (pointer: coarse) {
+  .app-nav button,
+  .cocktail__like {
+    min-height: 2.75rem;
+  }
+
+  .cocktail__like {
+    min-width: 2.75rem;
+  }
+
+  .alphabetic_list button {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
 }
