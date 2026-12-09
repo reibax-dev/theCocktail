@@ -2,7 +2,7 @@ import CocktailCard from './CocktailCard.jsx'
 
 function CocktailGrid({ cocktails, favorites, onToggleFavorite }) {
     if (!cocktails || cocktails.length === 0) {
-        return <p className="cocktail-grid__empty">No se han encontrado cócteles.</p>
+        return <p className="results-note" role="status">No se han encontrado cócteles.</p>
     }
 
     return (

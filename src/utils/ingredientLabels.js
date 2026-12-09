@@ -318,7 +318,7 @@ const ingredientsES = {
 // Estas recetas suelen abreviar las onzas líquidas como «oz».
 const liquidIngredients = new Set([
   "151 proof rum", "7-up", "absolut citron", "absolut peppar",
-  "absolut vodka", "advocaat", "amaretto", "amaro montenegro",
+  "absolut vodka", "advocaat", "amaretto", "amaro montenegro", "anis",
   "anisette", "apple brandy", "applejack", "apricot brandy",
   "añejo rum", "bacardi limon", "baileys irish cream", "beer",
   "benedictine", "blackberry brandy", "blackstrap rum", "blended scotch",
@@ -326,7 +326,7 @@ const liquidIngredients = new Set([
   "cachaca", "campari", "carbonated water", "chambord raspberry liqueur",
   "champagne", "cherry brandy", "cherry heering", "cherry liqueur",
   "chocolate liqueur", "club soda", "coca-cola", "coconut liqueur",
-  "coffee brandy", "coffee liqueur", "cognac", "cointreau",
+  "coffee", "coffee brandy", "coffee liqueur", "cognac", "cointreau",
   "cranberry juice", "cream", "creme de cacao", "creme de cassis",
   "crown royal", "dark creme de cacao", "dark rum", "dr. pepper",
   "drambuie", "dry vermouth", "dubonnet rouge", "falernum",
@@ -335,7 +335,7 @@ const liquidIngredients = new Set([
   "grape juice", "grape soda", "grapefruit juice", "green chartreuse",
   "green creme de menthe", "grenadine", "half-and-half", "heavy cream",
   "hot chocolate", "hot damn", "iced tea", "irish cream",
-  "irish whiskey", "islay single malt scotch", "jack daniels", "jim beam",
+  "irish whiskey", "islay single malt scotch", "jack daniels", "jim beam", "kool-aid",
   "johnnie walker", "jägermeister", "kahlua", "lager",
   "lemon juice", "lemon-lime soda", "lemonade", "light cream",
   "light rum", "lillet", "lillet blanc", "lime juice",
