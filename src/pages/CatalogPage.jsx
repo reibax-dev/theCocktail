@@ -53,34 +53,42 @@ export default function CatalogPage({ favorites, onToggleFavorite }) {
         : cocktails
 
     return (
-        <section>
-            <h2>Catálogo</h2>
+        <section aria-labelledby="catalog-title">
+            <h1 className="visually-hidden" id="catalog-title">Catálogo de cócteles</h1>
 
-            <SearchBar
-                query={search.query}
-                onQueryChange={(query) => changeSearch(search.letter, query)}
-                onLetterChange={showLetter}
-            />
+            <div className="catalog-controls">
+                <SearchBar
+                    query={search.query}
+                    activeLetter={search.query.trim() ? '' : search.letter}
+                    onQueryChange={(query) => changeSearch(search.letter, query)}
+                    onLetterChange={showLetter}
+                >
+                    <label className="catalog-controls__field catalog-controls__alcohol">
+                        Alcohol
+                        <select value={alcohol} onChange={(event) => setAlcohol(event.target.value)}>
+                            <option value="">Todos</option>
+                            <option value="alcoholic">Con alcohol</option>
+                            <option value="non alcoholic">Sin alcohol</option>
+                        </select>
+                    </label>
+                </SearchBar>
+            </div>
 
-            <label>
-                Alcohol{' '}
-                <select value={alcohol} onChange={(event) => setAlcohol(event.target.value)}>
-                    <option value="">Todos</option>
-                    <option value="alcoholic">Con alcohol</option>
-                    <option value="non alcoholic">Sin alcohol</option>
-                </select>
-            </label>
-
-
-
-            {loading && <p role="status">Cargando cócteles...</p>}
-            {error && <p role="alert">No se pudieron cargar los cócteles: {error}</p>}
+            {loading && <p className="results-note" role="status">Cargando cócteles…</p>}
+            {error && <p className="results-note" role="alert">No se pudieron cargar los cócteles: {error}</p>}
             {!loading && !error && (
-                <CocktailGrid
-                    cocktails={visibleCocktails}
-                    favorites={favorites}
-                    onToggleFavorite={onToggleFavorite}
-                />
+                <>
+                    {visibleCocktails.length > 0 && (
+                        <p className="results-count" role="status">
+                            {visibleCocktails.length} {visibleCocktails.length === 1 ? 'receta' : 'recetas'}
+                        </p>
+                    )}
+                    <CocktailGrid
+                        cocktails={visibleCocktails}
+                        favorites={favorites}
+                        onToggleFavorite={onToggleFavorite}
+                    />
+                </>
             )}
         </section>
     )

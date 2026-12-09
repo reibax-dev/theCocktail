@@ -24,20 +24,20 @@ function FavoriteCocktail({ id, onToggleFavorite }) {
 
   if (failed) {
     return (
-      <div>
+      <div className="results-note">
         <p>No se pudo cargar el cóctel {id}.</p>
-        <button type="button" onClick={() => onToggleFavorite(id)}>Quitar de favoritos</button>
+        <button className="text-button" type="button" onClick={() => onToggleFavorite(id)}>Quitar de favoritos</button>
       </div>
     )
   }
 
-  if (!cocktail) return <p role="status">Cargando cóctel…</p>
+  if (!cocktail) return <p className="results-note" role="status">Cargando cóctel…</p>
 
   return <CocktailCard cocktail={cocktail} isFavorite onToggleFavorite={onToggleFavorite} />
 }
 
 export default function FavoritesPanel({ favorites, onToggleFavorite }) {
-  if (!favorites.length) return <p>Todavía no tienes favoritos.</p>
+  if (!favorites.length) return <p className="results-note" role="status">Todavía no tienes favoritos.</p>
 
   return (
     <section className="cocktail-grid" aria-label="Cócteles favoritos">
